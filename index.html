@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Dhyana! 🎂💖</title>
+
+  <!-- Google Fonts: Pacifico & Dancing Script for headings, Poppins for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Custom Sparkle & Heart Cursor Trail Container (desktop) -->
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true">💖</div>
+  <div id="cursor-trail" class="cursor-trail" aria-hidden="true"></div>
+
+  <!-- Floating Background Emojis (CSS Animated) -->
+  <div class="floating-bg" aria-hidden="true">
+    <span class="float-emoji" style="--left: 6%; --delay: 0s; --duration: 14s; --size: 1.6rem;">🎈</span>
+    <span class="float-emoji" style="--left: 14%; --delay: 3s; --duration: 17s; --size: 1.4rem;">💖</span>
+    <span class="float-emoji" style="--left: 24%; --delay: 1.5s; --duration: 13s; --size: 1.5rem;">✨</span>
+    <span class="float-emoji" style="--left: 35%; --delay: 5s; --duration: 18s; --size: 1.7rem;">🌸</span>
+    <span class="float-emoji" style="--left: 47%; --delay: 2s; --duration: 15s; --size: 1.4rem;">💖</span>
+    <span class="float-emoji" style="--left: 58%; --delay: 6s; --duration: 16s; --size: 1.6rem;">🎈</span>
+    <span class="float-emoji" style="--left: 69%; --delay: 0.8s; --duration: 14s; --size: 1.5rem;">🌸</span>
+    <span class="float-emoji" style="--left: 79%; --delay: 4s; --duration: 19s; --size: 1.6rem;">✨</span>
+    <span class="float-emoji" style="--left: 88%; --delay: 2.5s; --duration: 15s; --size: 1.5rem;">💖</span>
+    <span class="float-emoji" style="--left: 94%; --delay: 7s; --duration: 17s; --size: 1.4rem;">🌸</span>
+  </div>
+
+  <!-- Falling Flower Petals Container (for Final Surprise) -->
+  <div id="petals-container" class="petals-container" aria-hidden="true"></div>
+
+  <!-- Background Audio -->
+  <audio id="birthday-audio" src="assets/music/song.mp3" loop preload="auto"></audio>
+
+  <!-- Floating Cute Vinyl Music Player -->
+  <div id="music-player" class="music-player hidden" aria-label="Birthday Music Player">
+    <button
+      id="music-toggle-btn"
+      class="music-btn"
+      type="button"
+      aria-label="Play or pause birthday song"
+      aria-pressed="false"
+    >
+      <span class="vinyl-disc" aria-hidden="true">
+        <span class="vinyl-center">🎵</span>
+      </span>
+      <span class="music-meta">
+        <span class="music-title">Dhyana's Song</span>
+        <span id="music-status" class="music-status">Paused</span>
+      </span>
+      <span class="music-notes" aria-hidden="true">
+        <span>♪</span>
+        <span>♫</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       1. WELCOME SCREEN (Tap Gift Box to Open & Start Music)
+       ========================================================= -->
+  <section id="welcome-screen" class="welcome-screen" aria-label="Welcome Surprise">
+    <div class="welcome-card glass-card">
+      <p class="welcome-badge">A Special Surprise From Your Big Bro, Sujan</p>
+      <h1 class="welcome-title">Hey Dhyana! 🌸</h1>
+      <p class="welcome-subtitle">
+        I made a little dreamy world just for you today. Ready to see what is inside?
+      </p>
+
+      <!-- Interactive Gift Box -->
+      <button
+        id="gift-box-btn"
+        class="gift-box-wrapper"
+        type="button"
+        aria-label="Tap to open your birthday gift, Dhyana"
+      >
+        <div class="gift-box" id="gift-box">
+          <div class="gift-lid">
+            <div class="gift-bow">
+              <span class="bow-loop bow-left"></span>
+              <span class="bow-loop bow-right"></span>
+              <span class="bow-knot"></span>
+            </div>
+          </div>
+          <div class="gift-body">
+            <div class="gift-ribbon-vertical"></div>
+            <div class="gift-ribbon-horizontal"></div>
+          </div>
+        </div>
+        <span class="gift-sparkle s1" aria-hidden="true">✨</span>
+        <span class="gift-sparkle s2" aria-hidden="true">💖</span>
+        <span class="gift-sparkle s3" aria-hidden="true">🌟</span>
+      </button>
+
+      <p class="tap-hint">Tap to open, Dhyana 🎁</p>
+
+      <button id="open-surprise-btn" class="btn-primary pulse-glow" type="button">
+        Open your surprise 🎁
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN BIRTHDAY EXPERIENCE (Revealed after opening gift)
+       ========================================================= -->
+  <main id="main-content" class="main-content is-locked" aria-hidden="true">
+    <!-- Quick Navigation Dots / Pill Bar -->
+    <nav class="top-nav glass-pill" aria-label="Section navigation">
+      <a href="#hero">Home</a>
+      <a href="#cake">Cake</a>
+      <a href="#gallery">Memories</a>
+      <a href="#wishes">Wishes</a>
+      <a href="#reasons">Love</a>
+      <a href="#final-surprise">Surprise</a>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <section id="hero" class="section hero-section">
+      <!-- Decorative Hero Balloons, Stars & Sparkles -->
+      <div class="hero-decor" aria-hidden="true">
+        <span class="balloon b1">🎈</span>
+        <span class="balloon b2">🎈</span>
+        <span class="balloon b3">🎈</span>
+        <span class="star st1">⭐</span>
+        <span class="star st2">✨</span>
+        <span class="star st3">💫</span>
+        <span class="heart h1">💖</span>
+        <span class="heart h2">💕</span>
+      </div>
+
+      <div class="container hero-inner glass-card reveal">
+        <span class="pill-tag">Celebrating You Today ✨</span>
+        <h1 class="hero-heading">
+          <span id="typing-text" aria-label="Happy Birthday Dhyana!"></span>
+          <span class="typing-cursor" aria-hidden="true">|</span>
+        </h1>
+        <p class="hero-lead">
+          Today is all about celebrating the brightest, sweetest, and most wonderful sister in the world — <strong>Dhyana</strong>!
+        </p>
+        <div class="hero-actions">
+          <a href="#cake" class="btn-primary">Make a Wish 🕯️</a>
+          <a href="#gallery" class="btn-secondary">See Our Memories 📸</a>
+        </div>
+      </div>
+
+      <a href="#cake" class="scroll-down" aria-label="Scroll to birthday cake">
+        <span>Scroll down</span>
+        <span class="scroll-arrow">↓</span>
+      </a>
+    </section>
+
+    <!-- 3. ANIMATED BIRTHDAY CAKE SECTION -->
+    <section id="cake" class="section cake-section">
+      <div class="container reveal">
+        <div class="section-header">
+          <span class="section-tag">Sweet Celebration 🍰</span>
+          <h2 class="section-title">Blow Out the Candles, Dhyana!</h2>
+          <p class="section-subtitle">
+            Click each glowing candle flame to blow it out, or tap the button below.
+          </p>
+        </div>
+
+        <div class="cake-card glass-card">
+          <div class="cake-stage">
+            <!-- Cute Multi-Layer Pastel Cake (5 decorative candles, no age numbers) -->
+            <div class="cake" role="group" aria-label="Birthday cake with clickable candles">
+              <div class="candles-row" id="candles-row">
+                <button class="candle" type="button" aria-label="Blow out candle 1">
+                  <span class="flame"></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-stick"></span>
+                </button>
+                <button class="candle" type="button" aria-label="Blow out candle 2">
+                  <span class="flame"></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-stick"></span>
+                </button>
+                <button class="candle" type="button" aria-label="Blow out candle 3">
+                  <span class="flame"></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-stick"></span>
+                </button>
+                <button class="candle" type="button" aria-label="Blow out candle 4">
+                  <span class="flame"></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-stick"></span>
+                </button>
+                <button class="candle" type="button" aria-label="Blow out candle 5">
+                  <span class="flame"></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-stick"></span>
+                </button>
+              </div>
+
+              <div class="cake-tier tier-top">
+                <div class="icing-drip"></div>
+                <div class="sprinkles" aria-hidden="true"></div>
+              </div>
+              <div class="cake-tier tier-middle">
+                <div class="icing-drip"></div>
+                <div class="cake-name-banner">Dhyana 💖</div>
+              </div>
+              <div class="cake-tier tier-bottom">
+                <div class="icing-drip"></div>
+              </div>
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+
+          <p id="wish-reveal" class="wish-reveal" aria-live="polite"></p>
+
+          <div class="cake-controls">
+            <button id="blow-all-btn" class="btn-primary" type="button">
+              Blow Out All Candles 🌬️
+            </button>
+            <button id="relight-btn" class="btn-secondary hidden" type="button">
+              Relight Candles 🕯️
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PHOTO GALLERY & AUTO-SLIDING CAROUSEL SECTION -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container reveal">
+        <div class="section-header">
+          <span class="section-tag">Captured Moments 📸</span>
+          <h2 class="section-title">Precious Memories With Dhyana</h2>
+          <p class="section-subtitle">
+            Every picture holds a smile I never want to forget. Tap any photo to view it full-screen!
+          </p>
+        </div>
+
+        <!-- Auto-Sliding Spotlight Carousel -->
+        <div class="carousel-wrapper glass-card" aria-label="Auto-sliding memory carousel">
+          <div class="carousel-viewport">
+            <div id="carousel-track" class="carousel-track"></div>
+          </div>
+          <button id="carousel-prev" class="carousel-nav prev" type="button" aria-label="Previous slide">
+            ‹
+          </button>
+          <button id="carousel-next" class="carousel-nav next" type="button" aria-label="Next slide">
+            ›
+          </button>
+          <div id="carousel-dots" class="carousel-dots" aria-label="Carousel slide indicators"></div>
+        </div>
+
+        <!-- Polaroid Grid -->
+        <div id="polaroid-grid" class="polaroid-grid" aria-label="Polaroid photo gallery"></div>
+      </div>
+    </section>
+
+    <!-- 5. WISHES & PERSONAL MESSAGE SECTION -->
+    <section id="wishes" class="section wishes-section">
+      <div class="container reveal">
+        <div class="section-header">
+          <span class="section-tag">From Big Bro Sujan 💌</span>
+          <h2 class="section-title">Heartfelt Birthday Wishes</h2>
+        </div>
+
+        <!-- Sujan's Personal Message Card -->
+        <article class="personal-message-card glass-card">
+          <div class="letter-seal" aria-hidden="true">💖</div>
+          <h3 class="letter-heading">A Note Just For You, Dhyana</h3>
+          <p class="letter-text">
+            Happy Birthday, my dearest Dhyana! You are the most precious sister anyone could ask for. Thank you for all the smiles, the fights, the fun, and the memories. May this year bring you endless happiness, success, and all the things your heart wishes for. I will always be there for you. Love you lots! 💖 Your big bro, Sujan
+          </p>
+        </article>
+
+        <!-- 6 Short Cute Wishes Appearing One By One -->
+        <div id="wishes-grid" class="wishes-grid" aria-label="Short birthday wishes for Dhyana">
+          <div class="wish-pill glass-card">
+            <span class="wish-icon" aria-hidden="true">🌸</span>
+            <p>May every single day bring you new reasons to smile, Dhyana.</p>
+          </div>
+          <div class="wish-pill glass-card">
+            <span class="wish-icon" aria-hidden="true">✨</span>
+            <p>May all your biggest dreams turn into your happiest realities.</p>
+          </div>
+          <div class="wish-pill glass-card">
+            <span class="wish-icon" aria-hidden="true">🎀</span>
+            <p>May you always stay surrounded by love, warmth, and laughter.</p>
+          </div>
+          <div class="wish-pill glass-card">
+            <span class="wish-icon" aria-hidden="true">🦋</span>
+            <p>May this year fill your heart with peace, adventure, and magic.</p>
+          </div>
+          <div class="wish-pill glass-card">
+            <span class="wish-icon" aria-hidden="true">🌟</span>
+            <p>Keep shining brightly in everything you do — you are unstoppable!</p>
+          </div>
+          <div class="wish-pill glass-card">
+            <span class="wish-icon" aria-hidden="true">💖</span>
+            <p>No matter where life takes us, your big bro Sujan always has your back.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REASONS I LOVE YOU (INTERACTIVE FLIP CARDS) -->
+    <section id="reasons" class="section reasons-section">
+      <div class="container reveal">
+        <div class="section-header">
+          <span class="section-tag">Tap or Hover to Flip 💕</span>
+          <h2 class="section-title">Reasons I Love You, Dhyana</h2>
+          <p class="section-subtitle">
+            Each card holds a little truth from my heart. Flip them all!
+          </p>
+        </div>
+
+        <div class="flip-grid">
+          <div class="flip-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip-card-inner">
+              <div class="flip-front glass-card">
+                <span class="flip-emoji" aria-hidden="true">☀️</span>
+                <h3>Reason #1</h3>
+                <span class="flip-hint">Tap to reveal ✨</span>
+              </div>
+              <div class="flip-back">
+                <p>Your smile lights up the house and makes every gloomy day brighter.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip-card-inner">
+              <div class="flip-front glass-card">
+                <span class="flip-emoji" aria-hidden="true">🫶</span>
+                <h3>Reason #2</h3>
+                <span class="flip-hint">Tap to reveal ✨</span>
+              </div>
+              <div class="flip-back">
+                <p>You are my best friend — the one I can laugh with about anything.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip-card-inner">
+              <div class="flip-front glass-card">
+                <span class="flip-emoji" aria-hidden="true">🏆</span>
+                <h3>Reason #3</h3>
+                <span class="flip-hint">Tap to reveal ✨</span>
+              </div>
+              <div class="flip-back">
+                <p>You always make me proud with your kindness, courage, and big heart.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip-card-inner">
+              <div class="flip-front glass-card">
+                <span class="flip-emoji" aria-hidden="true">😂</span>
+                <h3>Reason #4</h3>
+                <span class="flip-hint">Tap to reveal ✨</span>
+              </div>
+              <div class="flip-back">
+                <p>Even our silly fights turn into the funniest memories I treasure.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip-card-inner">
+              <div class="flip-front glass-card">
+                <span class="flip-emoji" aria-hidden="true">🌷</span>
+                <h3>Reason #5</h3>
+                <span class="flip-hint">Tap to reveal ✨</span>
+              </div>
+              <div class="flip-back">
+                <p>You care so deeply for the people around you, and it inspires everyone.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip-card-inner">
+              <div class="flip-front glass-card">
+                <span class="flip-emoji" aria-hidden="true">💎</span>
+                <h3>Reason #6</h3>
+                <span class="flip-hint">Tap to reveal ✨</span>
+              </div>
+              <div class="flip-back">
+                <p>Simply being you, Dhyana, makes life infinitely sweeter for me.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FINAL SURPRISE SECTION -->
+    <section id="final-surprise" class="section final-section">
+      <div class="container reveal">
+        <div class="final-card glass-card">
+          <span class="section-tag">One Last Thing 🎆</span>
+          <h2 class="section-title">Ready For the Finale, Dhyana?</h2>
+          <p class="section-subtitle">
+            Press the button below for fireworks, flower petals, and one big message from me!
+          </p>
+
+          <button id="final-surprise-btn" class="btn-primary btn-large" type="button">
+            Click for a last surprise
+          </button>
+
+          <div id="final-message-box" class="final-message-box hidden" aria-live="polite">
+            <p class="final-big-message">
+              I love you, Dhyana ❤️<br />
+              <span>Your big bro Sujan</span>
+            </p>
+            <p class="final-sub-note">Happy Birthday once again, forever and always! 🌸🎆</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="site-footer">
+      <p>Made with ❤️ by your big bro, Sujan</p>
+    </footer>
+  </main>
+
+  <!-- Full-Screen Lightbox Modal for Photos -->
+  <div
+    id="lightbox"
+    class="lightbox hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Full screen photo viewer"
+  >
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo viewer">
+      ✕
+    </button>
+    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Previous photo">
+      ‹
+    </button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Dhyana memory photo" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <span id="lightbox-counter" class="lightbox-counter"></span>
+    </div>
+    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Next photo">
+      ›
+    </button>
+  </div>
+
+  <!-- canvas-confetti CDN for Confetti & Fireworks -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Main Interactive Script -->
+  <script src="script.js"></script>
+</body>
+</html>
